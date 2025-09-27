@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código - PayCad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Tu código de acceso:</h2>
+    <div id="code" class="code-box">00000</div>
+    <p id="timer">Próximo en: 10s</p>
+    <button onclick="window.location.href='name.html'">Siguiente</button>
+  </div>
+
+  <script>
+    let countdown = 10;
+    function generateCode() {
+      const code = Math.floor(10000 + Math.random() * 90000).toString();
+      document.getElementById("code").innerText = code;
+      localStorage.setItem("lastCode", code);
+      countdown = 10;
+    }
+    setInterval(() => {
+      countdown--;
+      if (countdown <= 0) {
+        generateCode();
+      }
+      document.getElementById("timer").innerText = "Próximo en: " + countdown + "s";
+    }, 1000);
+    generateCode();
+  </script>
+</body>
+</html>

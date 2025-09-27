@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nombre - PayCad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Ingresa tu nombre</h2>
+    <input type="text" id="name" placeholder="Tu nombre"><br><br>
+    <input type="number" id="saldo" placeholder="Saldo inicial"><br><br>
+    <button onclick="saveData()">Siguiente</button>
+  </div>
+
+  <script>
+    function saveData() {
+      const name = document.getElementById("name").value;
+      const saldo = document.getElementById("saldo").value || "0";
+      localStorage.setItem("userName", name);
+      localStorage.setItem("saldo", saldo);
+      window.location.href = "enter-code.html";
+    }
+  </script>
+</body>
+</html>

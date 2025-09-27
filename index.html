@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash - PayCad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="splash">
+  <div class="center">
+    <img src="img/image2.png" alt="PayCad Logo" class="logo">
+    <h1>PayCad</h1>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      const seenWelcome = localStorage.getItem("seenWelcome");
+      if (seenWelcome) {
+        window.location.href = "code.html";
+      } else {
+        window.location.href = "welcome.html";
+      }
+    }, 3000);
+  </script>
+</body>
+</html>
